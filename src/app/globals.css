@@ -1,26 +1,132 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@xyflow/react/dist/style.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cinzel), serif;
+  --font-headline: var(--font-oswald), sans-serif;
+  --font-typewriter: var(--font-courier-prime), monospace;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root,
+.dark {
+  --background: #0d0f0e;
+  --foreground: #e6e2d8;
+  --card: #161b18;
+  --card-foreground: #e6e2d8;
+  --popover: #161b18;
+  --popover-foreground: #e6e2d8;
+  --primary: #c5a059;
+  --primary-foreground: #0d0f0e;
+  --secondary: #1e2320;
+  --secondary-foreground: #d8d2c5;
+  --muted: #1e2320;
+  --muted-foreground: #949991;
+  --accent: #262c28;
+  --accent-foreground: #f5e6c4;
+  --destructive: #9b2c2c;
+  --border: rgba(197, 160, 89, 0.25);
+  --input: rgba(197, 160, 89, 0.2);
+  --ring: #c5a059;
+  --radius: 0.375rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[#0d0f0e] text-[#e6e2d8] font-sans overflow-x-hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle tactical map noise overlay */
+.hq-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* CRT scanline effect for 12 Eylül 1980 atmosphere */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(10, 18, 12, 0.28) 3px,
+    rgba(10, 18, 12, 0.28) 4px
+  );
+}
+
+/* Topographic grid pattern */
+.topo-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(197, 160, 89, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.06) 1px, transparent 1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0f0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c332e;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8c734b;
+}
+
+/* React Flow dark military theme overrides */
+.react-flow__controls {
+  background: #161b18 !important;
+  border: 1px solid rgba(197, 160, 89, 0.35) !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #161b18 !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2) !important;
+  color: #c5a059 !important;
+  fill: #c5a059 !important;
+}
+.react-flow__controls-button:hover {
+  background: #232a25 !important;
+}
+.react-flow__attribution {
+  display: none !important;
 }
